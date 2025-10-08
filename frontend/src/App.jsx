@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { useSelector } from 'react-redux';
 import './App.css'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Register from './pages/auth/Registration';
@@ -14,19 +12,17 @@ import Contest from './pages/advanced/contests';
 import Profile from './pages/advanced/profile';
 import Leaderboard from './pages/advanced/leaderboard';
 
-
 function App() {
-  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
-
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/problemlist" element={<ProblemList/>}/>
-        {/*  login routes */}
-        <Route path="/problems/:id"
+        <Route path="/problemlist" element={<ProblemList />} />
+        {/* login routes */}
+        <Route
+          path="/problems/:id"
           element={
             <ProtectedRoute>
               <Discription />
@@ -34,28 +30,29 @@ function App() {
           }
         />
         {/* admin routes */}
-        <Route path="/createproblem"
+        <Route
+          path="/createproblem"
           element={
             <AdminRoute>
               <Newproblem />
             </AdminRoute>
           }
         />
-        <Route path="/updateproblem"
+        <Route
+          path="/updateproblem"
           element={
             <ProtectedRoute>
               <Updateproblem />
             </ProtectedRoute>
           }
         />
-
-         {/* Features for the next update */}
-        <Route path="/contests" element={<Contest/>}/>
-        <Route path="/profile" element={<Profile/>}/>
-        <Route path="leaderboard" element={<Leaderboard/>}/>
+        {/* Features for the next update */}
+        <Route path="/contests" element={<Contest />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
       </Routes>
     </Router>
   );
 }
 
-export default App
+export default App;
